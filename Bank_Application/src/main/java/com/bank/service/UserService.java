@@ -62,7 +62,7 @@ public class UserService {
         user.setName(request.getName());
         user.setEmail(request.getEmail());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(Role.CUSTOMER);   // Force USER role
+        user.setRole(Role.CUSTOMER);   
 
         userRepository.save(user);
     }
