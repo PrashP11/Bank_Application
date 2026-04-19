@@ -43,7 +43,7 @@ public class UserService {
         User user = getById(id);
         user.setName(updated.getName());
         user.setEmail(updated.getEmail());
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setPassword(passwordEncoder.encode(updated.getPassword()));
         user.setRole(updated.getRole());
         return userRepository.save(user);
     }

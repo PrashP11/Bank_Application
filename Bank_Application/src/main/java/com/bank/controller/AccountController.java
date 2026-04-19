@@ -1,55 +1,55 @@
 package com.bank.controller;
 
-import com.bank.entity.Account;
-import com.bank.service.AccountService;
-import lombok.RequiredArgsConstructor;
-
 import java.math.BigDecimal;
 import java.util.List;
 
-import org.springframework.web.bind.annotation.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.bank.entity.Account;
+import com.bank.service.AccountService;
 
 @RestController
 @RequestMapping("/api/accounts")
-@RequiredArgsConstructor
 public class AccountController {
 
-    private final AccountService accountService;
-    
-    public AccountController(AccountService accountService) {
-        this.accountService = accountService;
-    }
+	@Autowired
+	private final AccountService accountService;
 
-    // Create Account
-    @PostMapping
-    public Account createAccount(@RequestParam Long userId,
-                                 @RequestParam String accountType) {
-        return accountService.createAccount(userId, accountType);
-    }
-    
-    // Get All Account Details
-    @GetMapping
-    public List<Account> getAllAccount() {
-        return accountService.getAllAccounts();
-    }
+	public AccountController(AccountService accountService) {
+		this.accountService = accountService;
+	}
 
-    // Get Account Details
-    @GetMapping("/{accountNumber}")
-    public Account getAccount(@PathVariable String accountNumber) {
-        return accountService.getAccountByNumber(accountNumber);
-    }
+	@PostMapping
+	public Account createAccount(@RequestParam String accountType) {
+		return accountService.createAccount(accountType);
+	}
 
+	@GetMapping
+	public List<Account> getMyAccounts() {
+		return accountService.getMyAccounts();
+	}
 
-    // Get Balance
-    @GetMapping("/{accountNumber}/balance")
-    public BigDecimal getBalance(@PathVariable String accountNumber) {
-        return accountService.getBalance(accountNumber);
-    }
+	@GetMapping("/{accountNumber}")
+	public Account getAccount(@PathVariable String accountNumber) {
+		return accountService.getAccountByNumber(accountNumber);
+	}
 
-    // Close Account
-    @PutMapping("/{accountNumber}/close")
-    public String closeAccount(@PathVariable String accountNumber) {
-        accountService.closeAccount(accountNumber);
-        return "Account closed successfully";
-    }
+	@GetMapping("/{accountNumber}/balance")
+	public BigDecimal getBalance(@PathVariable String accountNumber) {
+		return accountService.getBalance(accountNumber);
+	}
+
+	@PutMapping("/{accountNumber}/close")
+	public String closeAccount(@PathVariable String accountNumber) {
+		accountService.closeAccount(accountNumber);
+		return "Account closed successfully";
+
+	}
 }
