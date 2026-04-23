@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.bank.entity.Account;
 import com.bank.entity.BankTransaction;
-import com.bank.entity.User;
 
 
 public interface TransactionRepository extends JpaRepository<BankTransaction, Long> {
