@@ -8,10 +8,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.bank.dto.AccountRequest;
 import com.bank.entity.Account;
 import com.bank.service.AccountService;
 
@@ -20,15 +22,17 @@ import com.bank.service.AccountService;
 public class AccountController {
 
 	@Autowired
-	private final AccountService accountService;
+	private AccountService accountService;
 
 	public AccountController(AccountService accountService) {
 		this.accountService = accountService;
 	}
-
+	
 	@PostMapping
-	public Account createAccount(@RequestParam String accountType) {
-		return accountService.createAccount(accountType);
+	public Account createAccount(@RequestBody AccountRequest request) {
+	    return accountService.createAccount(
+	        request.getAccountType(), request.getInitialBalance()
+	    );
 	}
 
 	@GetMapping
