@@ -29,18 +29,20 @@ public class AccountService {
 		return userRepository.findByEmail(email).orElseThrow(() -> new RuntimeException("User not found"));
 	}
 
-	public Account createAccount(String accountType) {
+	public Account createAccount(String accountType, BigDecimal initialBalance) {
+	    Account account = new Account();
 
-		User user = getLoggedInUser();
+	    account.setAccountNumber("ACC" + System.currentTimeMillis());
+	    account.setBalance(initialBalance);
+	    account.setStatus(AccountStatus.ACTIVE);
+	    account.setAccountType(accountType);
 
-		Account account = new Account();
-		account.setAccountNumber("ACC" + System.currentTimeMillis());
-		account.setBalance(BigDecimal.ZERO);
-		account.setStatus(AccountStatus.ACTIVE);
-		account.setUser(user);
-		account.setAccountType(accountType);
-
-		return accountRepository.save(account);
+	    //get logged-in user
+	    String email = SecurityContextHolder.getContext().getAuthentication().getName();
+	    User user = userRepository.findByEmail(email)
+	            .orElseThrow(() -> new RuntimeException("User not found"));
+	    account.setUser(user);
+	    return accountRepository.save(account);
 	}
 
 	public List<Account> getMyAccounts() {
