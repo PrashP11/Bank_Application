@@ -1,5 +1,7 @@
 package com.bank.entity;
 
+import java.time.LocalDateTime;
+
 import com.bank.enums.Role;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -22,7 +24,7 @@ public class User {
     @NotBlank
     private String name;
 
-    @Email
+	@Email
     @Column(unique = true)
     private String email;
 
@@ -32,6 +34,12 @@ public class User {
     private Role role;
 
     private boolean enabled = true;
+    
+    @Column(name = "profile_image_url")
+    private String profileImageUrl;
+
+    @Column
+    private LocalDateTime lastLogin;
     
     public Long getId() {
         return id;
@@ -70,6 +78,22 @@ public class User {
 	
 	public boolean isEnabled() {
 	    return enabled;
+	}
+	
+    public String getProfileImageUrl() {
+		return profileImageUrl;
+	}
+
+	public void setProfileImageUrl(String profileImageUrl) {
+		this.profileImageUrl = profileImageUrl;
+	}
+
+	public LocalDateTime getLastLogin() {
+		return lastLogin;
+	}
+
+	public void setLastLogin(LocalDateTime lastLogin) {
+		this.lastLogin = lastLogin;
 	}
 
 }
