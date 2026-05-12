@@ -38,10 +38,18 @@ public class JwtFilter extends OncePerRequestFilter {
 
 		if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 			UserDetails userDetails = userDetailsService.loadUserByUsername(email);
-			if (jwtUtil.validateToken(token)) {
-				UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(userDetails, null,
-						userDetails.getAuthorities());
-				SecurityContextHolder.getContext().setAuthentication(auth);
+			if (jwtUtil.validateToken(token, userDetails)) {
+				UsernamePasswordAuthenticationToken auth =
+					    new UsernamePasswordAuthenticationToken(
+					        userDetails,
+					        null,
+					        userDetails.getAuthorities()
+					    );
+
+					auth.setDetails(new org.springframework.security.web.authentication.WebAuthenticationDetailsSource()
+					        .buildDetails(request));
+
+					SecurityContextHolder.getContext().setAuthentication(auth);
 			}
 		}
 

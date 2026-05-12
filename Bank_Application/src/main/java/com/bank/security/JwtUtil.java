@@ -2,6 +2,8 @@ package com.bank.security;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import java.security.Key;
@@ -37,8 +39,9 @@ public class JwtUtil {
         return getClaims(token).get("role", String.class);
     }
 
-    public boolean validateToken(String token) {
-        return !isExpired(token);
+    public boolean validateToken(String token, UserDetails userDetails) {
+        final String email = extractEmail(token);
+        return (email.equals(userDetails.getUsername()) && !isExpired(token));
     }
 
     private boolean isExpired(String token) {
