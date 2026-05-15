@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import API from "../services/api";
 import Navbar from "../components/Navbar";
-import { CreditCard } from "lucide-react";
+import { CreditCard, Wallet, TrendingUp } from "lucide-react";
+
 import {
   BarChart,
   Bar,
@@ -40,7 +41,7 @@ export default function Dashboard() {
     }
   };
 
-  // ✅ Create account (called from modal)
+  // Create account
   const createAccount = async () => {
     if (!initialBalance) return alert("Enter initial balance");
 
@@ -55,140 +56,424 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="bg-gray-100 min-h-screen">
+    <div className="bg-gray-100 dark:bg-gray-950 min-h-screen relative overflow-hidden">
+
+      {/* GLOBAL GLOW BACKGROUND */}
+      <div className="absolute top-[-120px] left-[-120px] w-[350px] h-[350px] bg-indigo-500/20 rounded-full blur-3xl"></div>
+
+      <div className="absolute bottom-[-150px] right-[-150px] w-[400px] h-[400px] bg-pink-500/20 rounded-full blur-3xl"></div>
+
+      <div className="absolute top-[40%] left-[40%] w-[250px] h-[250px] bg-purple-500/10 rounded-full blur-3xl"></div>
+
       <Navbar />
 
       {/* HEADER */}
-      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6 shadow-md">
-        <h1 className="text-3xl font-bold">My Dashboard</h1>
-        <p className="opacity-80">Manage your accounts and transactions</p>
+      <div className="relative overflow-hidden bg-gradient-to-r from-indigo-700 via-purple-700 to-pink-600 text-white p-8 shadow-[0_0_40px_rgba(99,102,241,0.4)]">
+
+        {/* HEADER GLOW */}
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.2, 0.4, 0.2],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+          }}
+          className="absolute top-[-100px] left-[-100px] w-[300px] h-[300px] bg-white/10 rounded-full blur-3xl"
+        />
+
+        <motion.div
+          animate={{
+            scale: [1, 1.15, 1],
+            opacity: [0.2, 0.35, 0.2],
+          }}
+          transition={{
+            duration: 5,
+            repeat: Infinity,
+          }}
+          className="absolute bottom-[-120px] right-[-120px] w-[350px] h-[350px] bg-pink-400/20 rounded-full blur-3xl"
+        />
+
+        <div className="relative z-10">
+          <h1 className="text-4xl font-bold drop-shadow-[0_0_15px_rgba(255,255,255,0.35)]">
+            My Dashboard
+          </h1>
+
+          <p className="opacity-90 mt-2 text-lg">
+            Manage your accounts and transactions
+          </p>
+        </div>
       </div>
 
       {/* MAIN CONTENT */}
-      <div className="p-6">
-        {/* TOP BAR */}
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-semibold">My Accounts</h2>
+      <div className="p-6 relative z-10">
 
-          {/* FIXED BUTTON */}
+        {/* TOP BAR */}
+        <div className="flex justify-between items-center mb-8">
+          <h2 className="text-2xl font-semibold text-gray-800 dark:text-white">
+            My Accounts
+          </h2>
+
+          {/* CREATE ACCOUNT BUTTON */}
           <motion.button
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{
+              scale: 1.05,
+            }}
+            whileTap={{
+              scale: 0.95,
+            }}
             onClick={() => setShowModal(true)}
-            className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white px-5 py-2 rounded-lg shadow-md"
+            className="
+              bg-gradient-to-r
+              from-indigo-500
+              via-purple-500
+              to-pink-500
+              text-white
+              px-5
+              py-3
+              rounded-xl
+              shadow-lg
+              hover:shadow-[0_0_30px_rgba(168,85,247,0.6)]
+              transition-all
+              duration-300
+            "
           >
             + Create Account
           </motion.button>
         </div>
 
+        {/* TOP CARDS */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="grid md:grid-cols-2 gap-6 mb-6"
+          className="grid md:grid-cols-2 gap-6 mb-8"
         >
+
           {/* TOTAL BALANCE CARD */}
-          <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white p-6 rounded-2xl shadow">
-            <h3 className="text-sm opacity-80">Total Balance</h3>
-            <p className="text-3xl font-bold mt-2">₹ {getTotalBalance()}</p>
-          </div>
+          <motion.div
+            whileHover={{
+              scale: 1.02,
+            }}
+            className="
+              relative
+              overflow-hidden
+              bg-gradient-to-r
+              from-green-500
+              to-emerald-600
+              text-white
+              p-6
+              rounded-3xl
+              shadow-[0_0_35px_rgba(16,185,129,0.35)]
+            "
+          >
 
-          {/* ACCOUNTS BAR CHART */}
-          <div className="bg-white p-6 rounded-2xl shadow">
-            <h3 className="text-sm font-semibold mb-4">Accounts Overview</h3>
+            {/* CARD GLOW */}
+            <div className="absolute top-[-60px] right-[-60px] w-[180px] h-[180px] bg-white/10 rounded-full blur-3xl"></div>
 
-            <ResponsiveContainer width="100%" height={200}>
-              <BarChart data={accounts}>
-                <XAxis dataKey="accountNumber" hide />
-                <YAxis />
-                <Tooltip />
+            <div className="relative z-10">
+              <div className="flex justify-between items-center">
 
-                <Bar dataKey="balance" fill="#6366f1" />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+                <div>
+                  <h3 className="text-sm opacity-80">
+                    Total Balance
+                  </h3>
+
+                  <p className="text-4xl font-bold mt-3">
+                    ₹ {getTotalBalance()}
+                  </p>
+                </div>
+
+                <Wallet
+                  size={45}
+                  className="drop-shadow-[0_0_15px_rgba(255,255,255,0.4)]"
+                />
+              </div>
+            </div>
+          </motion.div>
+
+          {/* CHART CARD */}
+          <motion.div
+            whileHover={{
+              scale: 1.02,
+            }}
+            className="
+              bg-white/80
+              dark:bg-gray-900/80
+              backdrop-blur-xl
+              border
+              border-white/20
+              p-6
+              rounded-3xl
+              shadow-[0_0_30px_rgba(99,102,241,0.15)]
+              relative
+              overflow-hidden
+            "
+          >
+
+            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-transparent to-pink-500/5 pointer-events-none"></div>
+
+            <div className="relative z-10">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="text-sm font-semibold text-gray-800 dark:text-white">
+                  Accounts Overview
+                </h3>
+
+                <TrendingUp className="text-indigo-500" />
+              </div>
+
+              <ResponsiveContainer width="100%" height={220}>
+                <BarChart data={accounts}>
+                  <XAxis dataKey="accountNumber" hide />
+
+                  <YAxis />
+
+                  <Tooltip
+                    contentStyle={{
+                      borderRadius: "12px",
+                      border: "none",
+                    }}
+                  />
+
+                  <Bar
+                    dataKey="balance"
+                    fill="#8b5cf6"
+                    radius={[10, 10, 0, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </motion.div>
         </motion.div>
 
         {/* ACCOUNTS GRID */}
         <div className="grid md:grid-cols-3 gap-6">
+
           {accounts.length === 0 && (
-            <p className="text-gray-600">No accounts found. Create one!</p>
+            <div className="
+              bg-white/70
+              dark:bg-gray-900/70
+              backdrop-blur-xl
+              border
+              border-white/20
+              p-6
+              rounded-2xl
+              text-gray-700
+              dark:text-gray-300
+            ">
+              No accounts found. Create one!
+            </div>
           )}
 
           {accounts.map((acc, index) => (
             <motion.div
               key={acc.id}
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.03 }}
-              onClick={() => navigate(`/accounts/${acc.accountNumber}`)}
-              className="cursor-pointer rounded-2xl p-5 text-white shadow-lg
-                 bg-gradient-to-br from-indigo-500 to-purple-500"
+              initial={{
+                opacity: 0,
+                y: 40,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              transition={{
+                delay: index * 0.1,
+              }}
+              whileHover={{
+                scale: 1.04,
+                y: -5,
+              }}
+              onClick={() =>
+                navigate(`/accounts/${acc.accountNumber}`)
+              }
+              className="
+                cursor-pointer
+                rounded-3xl
+                p-6
+                text-white
+                shadow-xl
+                relative
+                overflow-hidden
+                bg-gradient-to-br
+                from-indigo-500
+                via-purple-500
+                to-pink-500
+                hover:shadow-[0_0_35px_rgba(168,85,247,0.55)]
+                transition-all
+                duration-300
+              "
             >
-              <div className="flex justify-between items-center mb-4">
-                <h3 className="text-lg font-semibold">{acc.accountNumber}</h3>
 
-                {/* ACCOUNT TYPE BADGE */}
-                <span className="text-xs bg-white/20 px-2 py-1 rounded">
-                  {acc.accountType}
-                </span>
-              </div>
+              {/* CARD GLOW */}
+              <div className="absolute top-[-70px] right-[-70px] w-[180px] h-[180px] bg-white/10 rounded-full blur-3xl"></div>
 
-              <p className="text-sm opacity-80">Available Balance</p>
-              <CreditCard size={28} />
+              <div className="relative z-10">
 
-              <p className="text-2xl font-bold mt-1">₹ {acc.balance}</p>
+                <div className="flex justify-between items-center mb-5">
+                  <h3 className="text-lg font-semibold">
+                    {acc.accountNumber}
+                  </h3>
 
-              <div className="mt-4 text-sm opacity-80">
-                Click to view details →
+                  {/* ACCOUNT TYPE BADGE */}
+                  <span className="text-xs bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+                    {acc.accountType}
+                  </span>
+                </div>
+
+                <p className="text-sm opacity-80">
+                  Available Balance
+                </p>
+
+                <div className="flex justify-between items-center mt-2">
+                  <p className="text-3xl font-bold">
+                    ₹ {acc.balance}
+                  </p>
+
+                  <CreditCard
+                    size={34}
+                    className="drop-shadow-[0_0_15px_rgba(255,255,255,0.4)]"
+                  />
+                </div>
+
+                <div className="mt-6 text-sm opacity-90">
+                  Click to view details →
+                </div>
+
               </div>
             </motion.div>
           ))}
         </div>
       </div>
 
-      {/* MODAL (ADD HERE AT END) */}
+      {/* CREATE ACCOUNT MODAL */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center">
-          <div className="bg-white p-6 rounded-2xl shadow-lg w-96">
-            <h2 className="text-xl font-bold mb-4">Create Account</h2>
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
 
-            {/* ACCOUNT TYPE */}
-            <select
-              value={accountType}
-              onChange={(e) => setAccountType(e.target.value)}
-              className="w-full mb-4 p-3 border rounded-lg"
-            >
-              <option value="SAVINGS">Savings</option>
-              <option value="CURRENT">Current</option>
-            </select>
+          <motion.div
+            initial={{
+              opacity: 0,
+              scale: 0.9,
+            }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+            }}
+            className="
+              bg-white/90
+              dark:bg-gray-900/90
+              backdrop-blur-2xl
+              border
+              border-white/20
+              p-8
+              rounded-3xl
+              shadow-[0_0_40px_rgba(99,102,241,0.35)]
+              w-96
+              relative
+              overflow-hidden
+            "
+          >
 
-            {/* INITIAL BALANCE */}
-            <input
-              type="number"
-              placeholder="Initial Balance"
-              value={initialBalance}
-              onChange={(e) => setInitialBalance(e.target.value)}
-              className="w-full mb-4 p-3 border rounded-lg"
-            />
+            {/* MODAL GLOW */}
+            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-pink-500/10 pointer-events-none"></div>
 
-            {/* BUTTONS */}
-            <div className="flex justify-end gap-3">
-              <button
-                onClick={() => setShowModal(false)}
-                className="px-4 py-2 border rounded-lg"
+            <div className="relative z-10">
+
+              <h2 className="text-2xl font-bold mb-6 text-gray-800 dark:text-white">
+                Create Account
+              </h2>
+
+              {/* ACCOUNT TYPE */}
+              <select
+                value={accountType}
+                onChange={(e) => setAccountType(e.target.value)}
+                className="
+                  w-full
+                  mb-4
+                  p-3
+                  border
+                  rounded-xl
+                  bg-white
+                  dark:bg-gray-800
+                  dark:text-white
+                  focus:outline-none
+                  focus:ring-2
+                  focus:ring-indigo-400
+                  focus:shadow-[0_0_15px_rgba(99,102,241,0.4)]
+                "
               >
-                Cancel
-              </button>
+                <option value="SAVINGS">Savings</option>
+                <option value="CURRENT">Current</option>
+              </select>
 
-              <button
-                onClick={createAccount}
-                className="bg-indigo-600 text-white px-4 py-2 rounded-lg"
-              >
-                Create
-              </button>
+              {/* INITIAL BALANCE */}
+              <input
+                type="number"
+                placeholder="Initial Balance"
+                value={initialBalance}
+                onChange={(e) =>
+                  setInitialBalance(e.target.value)
+                }
+                className="
+                  w-full
+                  mb-6
+                  p-3
+                  border
+                  rounded-xl
+                  bg-white
+                  dark:bg-gray-800
+                  dark:text-white
+                  focus:outline-none
+                  focus:ring-2
+                  focus:ring-purple-400
+                  focus:shadow-[0_0_15px_rgba(168,85,247,0.4)]
+                "
+              />
+
+              {/* BUTTONS */}
+              <div className="flex justify-end gap-3">
+
+                <button
+                  onClick={() => setShowModal(false)}
+                  className="
+                    px-5
+                    py-2
+                    border
+                    rounded-xl
+                    hover:bg-gray-100
+                    dark:hover:bg-gray-800
+                    transition-all
+                  "
+                >
+                  Cancel
+                </button>
+
+                <motion.button
+                  whileHover={{
+                    scale: 1.05,
+                  }}
+                  whileTap={{
+                    scale: 0.95,
+                  }}
+                  onClick={createAccount}
+                  className="
+                    bg-gradient-to-r
+                    from-indigo-600
+                    via-purple-600
+                    to-pink-500
+                    text-white
+                    px-5
+                    py-2
+                    rounded-xl
+                    hover:shadow-[0_0_25px_rgba(168,85,247,0.6)]
+                    transition-all
+                  "
+                >
+                  Create
+                </motion.button>
+
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       )}
     </div>
