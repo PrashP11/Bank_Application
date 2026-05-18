@@ -41,7 +41,7 @@ export default function AccountDetails() {
     });
 
     return Object.values(map).sort(
-      (a, b) => new Date(`1 ${a.month}`) - new Date(`1 ${b.month}`),
+      (a, b) => new Date(`1 ${a.month}`) - new Date(`1 ${b.month}`)
     );
   };
 
@@ -66,29 +66,20 @@ export default function AccountDetails() {
     return transactions.filter((txn) => {
       const txnDate = new Date(txn.timestamp);
 
-      if (filter === "7D") {
-        return now - txnDate <= 7 * 24 * 60 * 60 * 1000;
-      }
-
-      if (filter === "30D") {
-        return now - txnDate <= 30 * 24 * 60 * 60 * 1000;
-      }
-
+      if (filter === "7D") return now - txnDate <= 7 * 24 * 60 * 60 * 1000;
+      if (filter === "30D") return now - txnDate <= 30 * 24 * 60 * 60 * 1000;
       return true;
     });
   };
 
   const fetchData = useCallback(async () => {
     try {
-      // Transactions
       const txnRes = await API.get(`/transactions/${accountNumber}`);
       setTransactions(txnRes.data);
 
-      // Balance
       const balRes = await API.get(`/accounts/${accountNumber}/balance`);
       setBalance(balRes.data);
 
-      // Account Details (for type)
       const accRes = await API.get(`/accounts/${accountNumber}`);
       setAccountType(accRes.data.accountType);
     } catch (err) {
@@ -102,7 +93,7 @@ export default function AccountDetails() {
   }, [fetchData]);
 
   return (
-    <div className="bg-gray-100 min-h-screen">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
       <Navbar />
 
       <div className="p-6">
@@ -118,7 +109,6 @@ export default function AccountDetails() {
                 Account: {accountNumber}
               </h2>
 
-              {/* ACCOUNT TYPE */}
               <p className="mt-2 text-sm bg-white/20 inline-block px-3 py-1 rounded">
                 {accountType}
               </p>
@@ -126,7 +116,6 @@ export default function AccountDetails() {
           </div>
 
           <p className="opacity-80 mt-4">Available Balance</p>
-
           <p className="text-3xl font-bold mt-1">₹ {balance}</p>
         </motion.div>
 
@@ -135,9 +124,9 @@ export default function AccountDetails() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="bg-white:bg-gray-800 p-6 rounded-2xl shadow"
+            className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow"
           >
-            <h3 className="text-lg font-semibold mb-4 dark:text-white">
+            <h3 className="text-lg font-semibold mb-4">
               Monthly Analytics
             </h3>
 
@@ -169,9 +158,9 @@ export default function AccountDetails() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="bg-white:bg-gray-800 p-6 rounded-2xl shadow flex flex-col items-center"
+            className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow flex flex-col items-center"
           >
-            <h3 className="text-lg font-semibold mb-4 dark:text-white">
+            <h3 className="text-lg font-semibold mb-4">
               Spending Breakdown
             </h3>
 
@@ -194,13 +183,16 @@ export default function AccountDetails() {
           </motion.div>
         </div>
 
+        {/* FILTERS */}
         <div className="flex gap-3 mb-4">
           {["ALL", "7D", "30D"].map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-3 py-1 rounded-lg text-sm ${
-                filter === f ? "bg-indigo-600 text-white" : "bg-gray-200"
+              className={`px-3 py-1 rounded-lg text-sm transition ${
+                filter === f
+                  ? "bg-indigo-600 text-white"
+                  : "bg-gray-200 dark:bg-gray-700 dark:text-gray-200"
               }`}
             >
               {f}
@@ -213,14 +205,16 @@ export default function AccountDetails() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
-          className="bg-white p-6 rounded-2xl shadow"
+          className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow"
         >
-          <h3 className="text-lg font-semibold mb-4">Transaction History</h3>
+          <h3 className="text-lg font-semibold mb-4">
+            Transaction History
+          </h3>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-gray-200 text-gray-700">
+                <tr className="bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200">
                   <th className="p-3">Date</th>
                   <th className="p-3">Type</th>
                   <th className="p-3">Amount</th>
@@ -234,7 +228,7 @@ export default function AccountDetails() {
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.05 }}
-                    className="border-b hover:bg-gray-50"
+                    className="border-b border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700"
                   >
                     <td className="p-3">
                       {new Date(txn.timestamp).toLocaleString()}
@@ -246,9 +240,7 @@ export default function AccountDetails() {
                       className={`p-3 font-semibold ${
                         txn.type === "CREDIT"
                           ? "text-green-600"
-                          : txn.type === "DEBIT" || txn.type === "WITHDRAW"
-                            ? "text-red-500"
-                            : "text-blue-500"
+                          : "text-red-500"
                       }`}
                     >
                       ₹ {txn.amount}
