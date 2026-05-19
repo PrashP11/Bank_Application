@@ -9,7 +9,6 @@ import {
   Moon,
   Sun,
   Bell,
-  CreditCard,
   Menu,
   X,
   ShieldCheck
@@ -88,11 +87,6 @@ export default function Navbar() {
       path: "/transactions",
       icon: <ArrowLeftRight size={18} />
     },
-    {
-      name: "Accounts",
-      path: "/accounts",
-      icon: <CreditCard size={18} />
-    }
   ];
 
   return (
@@ -104,7 +98,7 @@ export default function Navbar() {
             : "bg-white/50 dark:bg-gray-950/40 backdrop-blur-md border-transparent"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 lg:px-10">
+        <div className="w-full px-5 lg:px-10">
           <div className="flex justify-between items-center h-16">
 
             {/* LOGO */}
