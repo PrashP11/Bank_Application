@@ -9,7 +9,10 @@ export default function Profile() {
   const [loading, setLoading] = useState(true);
   const [edit, setEdit] = useState(false);
 
-  const [form, setForm] = useState({ name: "", email: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+  });
 
   const [passwords, setPasswords] = useState({
     oldPassword: "",
@@ -23,9 +26,11 @@ export default function Profile() {
   const fetchProfile = async () => {
     try {
       const res = await API.get("/users/me");
+
       const data = res.data || {};
 
       setUser(data);
+
       setForm({
         name: data.name || "",
         email: data.email || "",
@@ -40,8 +45,11 @@ export default function Profile() {
   const updateProfile = async () => {
     try {
       await API.put("/users/update", form);
+
       toast.success("Profile updated");
+
       setEdit(false);
+
       fetchProfile();
     } catch {
       toast.error("Update failed");
@@ -55,8 +63,13 @@ export default function Profile() {
 
     try {
       await API.post("/users/change-password", passwords);
+
       toast.success("Password updated");
-      setPasswords({ oldPassword: "", newPassword: "" });
+
+      setPasswords({
+        oldPassword: "",
+        newPassword: "",
+      });
     } catch {
       toast.error("Password change failed");
     }
@@ -64,44 +77,63 @@ export default function Profile() {
 
   const uploadPhoto = async (e) => {
     const file = e.target.files[0];
+
     if (!file) return;
 
     const formData = new FormData();
+
     formData.append("file", file);
 
     try {
-      const token = localStorage.getItem("token"); // adjust if different
+      const token = localStorage.getItem("token");
 
-      const res = await API.post("/users/upload-photo", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-          Authorization: `Bearer ${token}`,
-        },
-      });
+      const res = await API.post(
+        "/users/upload-photo",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       setUser(res.data || user);
+
       toast.success("Photo updated");
     } catch (err) {
-      console.log(err.response?.status, err.response?.data);
+      console.log(err.response?.status);
+      console.log(err.response?.data);
+
       toast.error("Upload failed");
     }
   };
 
   const name = user?.name || "User";
+
   const email = user?.email || "Not available";
+
   const role = user?.role || "Customer";
+
   const lastLogin = user?.lastLogin
     ? new Date(user.lastLogin).toLocaleString()
     : "First Login";
 
+  // DEFAULT PROFILE IMAGE
+  const defaultProfile =
+    "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+
   const profileImage =
-    user?.profileImageUrl ||
-    `https://ui-avatars.com/api/?name=${name}&background=6366f1&color=fff`;
+    user?.profileImageUrl &&
+    user.profileImageUrl.trim() !== ""
+      ? user.profileImageUrl
+      : defaultProfile;
 
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
         <Navbar />
+
         <div className="flex justify-center items-center h-[80vh] text-gray-500 dark:text-gray-300">
           Loading profile...
         </div>
@@ -128,38 +160,59 @@ export default function Profile() {
             overflow-hidden
           "
         >
-          {/* glow effect */}
+          {/* Glow Effects */}
           <div className="absolute -top-10 -left-10 w-40 h-40 bg-indigo-500/20 blur-3xl rounded-full"></div>
+
           <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-purple-500/20 blur-3xl rounded-full"></div>
 
           {/* HEADER */}
-          <h2 className="text-2xl font-bold text-center mb-6">My Profile</h2>
+          <h2 className="text-2xl font-bold text-center mb-6">
+            My Profile
+          </h2>
 
           {/* PROFILE IMAGE */}
           <div className="flex flex-col items-center mb-5">
             <img
               src={profileImage}
               alt="profile"
+              onError={(e) => {
+                e.target.src =
+                  "https://cdn-icons-png.flaticon.com/512/149/149071.png";
+              }}
               className="
                 w-28 h-28 rounded-full object-cover
                 border-4 border-indigo-500
                 shadow-lg shadow-indigo-500/30
+                bg-white
               "
             />
 
             <label className="mt-3 text-sm text-indigo-500 cursor-pointer hover:underline">
               Change Photo
-              <input type="file" onChange={uploadPhoto} className="hidden" />
+
+              <input
+                type="file"
+                onChange={uploadPhoto}
+                className="hidden"
+              />
             </label>
           </div>
 
           {/* USER INFO */}
           <div className="text-center mb-6">
-            <p className="text-lg font-semibold">{name}</p>
-            <p className="text-sm text-gray-500 dark:text-gray-300">{email}</p>
+            <p className="text-lg font-semibold">
+              {name}
+            </p>
+
+            <p className="text-sm text-gray-500 dark:text-gray-300">
+              {email}
+            </p>
 
             <div className="mt-2 text-xs text-gray-400">
-              Role: <span className="font-medium">{role}</span>
+              Role:{" "}
+              <span className="font-medium">
+                {role}
+              </span>
             </div>
 
             <div className="text-xs text-gray-400 mt-1">
@@ -178,7 +231,12 @@ export default function Profile() {
               "
               value={form.name}
               disabled={!edit}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  name: e.target.value,
+                })
+              }
             />
 
             <input
@@ -190,7 +248,12 @@ export default function Profile() {
               "
               value={form.email}
               disabled={!edit}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  email: e.target.value,
+                })
+              }
             />
 
             {!edit ? (
@@ -222,9 +285,11 @@ export default function Profile() {
             )}
           </div>
 
-          {/* PASSWORD */}
+          {/* PASSWORD SECTION */}
           <div className="mt-6 border-t border-gray-300 dark:border-gray-700 pt-4">
-            <h3 className="font-semibold mb-3">Change Password</h3>
+            <h3 className="font-semibold mb-3">
+              Change Password
+            </h3>
 
             <input
               type="password"
