@@ -7,7 +7,12 @@ import { motion } from "framer-motion";
 export default function Profile() {
   const [user, setUser] = useState({});
   const [loading, setLoading] = useState(true);
+
   const [edit, setEdit] = useState(false);
+
+  // NEW STATE
+  const [showPasswordFields, setShowPasswordFields] =
+    useState(false);
 
   const [form, setForm] = useState({
     name: "",
@@ -57,12 +62,18 @@ export default function Profile() {
   };
 
   const changePassword = async () => {
-    if (!passwords.oldPassword || !passwords.newPassword) {
+    if (
+      !passwords.oldPassword ||
+      !passwords.newPassword
+    ) {
       return toast.error("Fill all password fields");
     }
 
     try {
-      await API.post("/users/change-password", passwords);
+      await API.post(
+        "/users/change-password",
+        passwords
+      );
 
       toast.success("Password updated");
 
@@ -70,6 +81,9 @@ export default function Profile() {
         oldPassword: "",
         newPassword: "",
       });
+
+      // HIDE PASSWORD FIELDS AFTER SUCCESS
+      setShowPasswordFields(false);
     } catch {
       toast.error("Password change failed");
     }
@@ -92,7 +106,8 @@ export default function Profile() {
         formData,
         {
           headers: {
-            "Content-Type": "multipart/form-data",
+            "Content-Type":
+              "multipart/form-data",
             Authorization: `Bearer ${token}`,
           },
         }
@@ -288,54 +303,101 @@ export default function Profile() {
           {/* PASSWORD SECTION */}
           <div className="mt-6 border-t border-gray-300 dark:border-gray-700 pt-4">
             <h3 className="font-semibold mb-3">
-              Change Password
+              Security
             </h3>
 
-            <input
-              type="password"
-              placeholder="Old Password"
-              className="
-                w-full mb-2 p-2 rounded-lg
-                bg-gray-50 dark:bg-gray-900
-                border border-gray-300 dark:border-gray-700
-              "
-              value={passwords.oldPassword}
-              onChange={(e) =>
-                setPasswords({
-                  ...passwords,
-                  oldPassword: e.target.value,
-                })
-              }
-            />
+            
+            {!showPasswordFields ? (
+              <button
+                onClick={() =>
+                  setShowPasswordFields(true)
+                }
+                className="
+                  w-full p-3 rounded-lg
+                  bg-red-600 hover:bg-red-700
+                  text-white
+                  shadow-lg shadow-red-500/20
+                  transition
+                "
+              >
+                Change Password
+              </button>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                <input
+                  type="password"
+                  placeholder="Old Password"
+                  className="
+                    w-full mb-2 p-2 rounded-lg
+                    bg-gray-50 dark:bg-gray-900
+                    border border-gray-300 dark:border-gray-700
+                  "
+                  value={passwords.oldPassword}
+                  onChange={(e) =>
+                    setPasswords({
+                      ...passwords,
+                      oldPassword:
+                        e.target.value,
+                    })
+                  }
+                />
 
-            <input
-              type="password"
-              placeholder="New Password"
-              className="
-                w-full mb-3 p-2 rounded-lg
-                bg-gray-50 dark:bg-gray-900
-                border border-gray-300 dark:border-gray-700
-              "
-              value={passwords.newPassword}
-              onChange={(e) =>
-                setPasswords({
-                  ...passwords,
-                  newPassword: e.target.value,
-                })
-              }
-            />
+                <input
+                  type="password"
+                  placeholder="New Password"
+                  className="
+                    w-full mb-3 p-2 rounded-lg
+                    bg-gray-50 dark:bg-gray-900
+                    border border-gray-300 dark:border-gray-700
+                  "
+                  value={passwords.newPassword}
+                  onChange={(e) =>
+                    setPasswords({
+                      ...passwords,
+                      newPassword:
+                        e.target.value,
+                    })
+                  }
+                />
 
-            <button
-              onClick={changePassword}
-              className="
-                w-full p-2 rounded-lg
-                bg-red-600 hover:bg-red-700
-                text-white
-                shadow-lg shadow-red-500/20
-              "
-            >
-              Update Password
-            </button>
+                <div className="flex gap-3">
+                  <button
+                    onClick={changePassword}
+                    className="
+                      flex-1 p-2 rounded-lg
+                      bg-green-600 hover:bg-green-700
+                      text-white
+                      shadow-lg shadow-green-500/20
+                      transition
+                    "
+                  >
+                    Update Password
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      setShowPasswordFields(false);
+
+                      setPasswords({
+                        oldPassword: "",
+                        newPassword: "",
+                      });
+                    }}
+                    className="
+                      flex-1 p-2 rounded-lg
+                      bg-gray-500 hover:bg-gray-600
+                      text-white
+                      transition
+                    "
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </motion.div>
+            )}
           </div>
         </motion.div>
       </div>
