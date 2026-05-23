@@ -10,7 +10,6 @@ export default function Profile() {
 
   const [edit, setEdit] = useState(false);
 
-  // NEW STATE
   const [showPasswordFields, setShowPasswordFields] =
     useState(false);
 
@@ -82,7 +81,6 @@ export default function Profile() {
         newPassword: "",
       });
 
-      // HIDE PASSWORD FIELDS AFTER SUCCESS
       setShowPasswordFields(false);
     } catch {
       toast.error("Password change failed");
@@ -134,7 +132,6 @@ export default function Profile() {
     ? new Date(user.lastLogin).toLocaleString()
     : "First Login";
 
-  // DEFAULT PROFILE IMAGE
   const defaultProfile =
     "https://cdn-icons-png.flaticon.com/512/149/149071.png";
 
@@ -149,255 +146,358 @@ export default function Profile() {
       <div className="min-h-screen bg-gray-100 dark:bg-gray-900">
         <Navbar />
 
-        <div className="flex justify-center items-center h-[80vh] text-gray-500 dark:text-gray-300">
-          Loading profile...
+        <div className="flex justify-center items-center h-[80vh]">
+          <div className="text-center">
+            <div className="w-12 h-12 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+
+            <p className="text-gray-500 dark:text-gray-300">
+              Loading profile...
+            </p>
+          </div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white transition-colors duration-300 overflow-hidden">
       <Navbar />
 
-      <div className="p-6 flex justify-center">
+      <div className="relative p-6 flex justify-center items-center min-h-[90vh]">
+
+        {/* BACKGROUND GLOW */}
+        <div className="absolute top-10 left-10 w-72 h-72 bg-indigo-500/20 blur-3xl rounded-full"></div>
+
+        <div className="absolute bottom-10 right-10 w-72 h-72 bg-purple-500/20 blur-3xl rounded-full"></div>
+
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, scale: 0.95, y: 25 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
           className="
-            w-full max-w-lg
-            bg-white/80 dark:bg-gray-800/70
-            backdrop-blur-xl
-            border border-gray-200 dark:border-gray-700
-            rounded-2xl shadow-2xl
-            p-6
             relative
+            w-full max-w-2xl
+            bg-white/70 dark:bg-gray-800/70
+            backdrop-blur-2xl
+            border border-white/20 dark:border-gray-700
+            rounded-3xl
+            shadow-[0_20px_80px_rgba(0,0,0,0.25)]
             overflow-hidden
           "
         >
-          {/* Glow Effects */}
-          <div className="absolute -top-10 -left-10 w-40 h-40 bg-indigo-500/20 blur-3xl rounded-full"></div>
 
-          <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-purple-500/20 blur-3xl rounded-full"></div>
+          {/* TOP BANNER */}
+          <div className="h-36 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 relative">
 
-          {/* HEADER */}
-          <h2 className="text-2xl font-bold text-center mb-6">
-            My Profile
-          </h2>
+            <div className="absolute inset-0 bg-black/10"></div>
 
-          {/* PROFILE IMAGE */}
-          <div className="flex flex-col items-center mb-5">
-            <img
-              src={profileImage}
-              alt="profile"
-              onError={(e) => {
-                e.target.src =
-                  "https://cdn-icons-png.flaticon.com/512/149/149071.png";
-              }}
-              className="
-                w-28 h-28 rounded-full object-cover
-                border-4 border-indigo-500
-                shadow-lg shadow-indigo-500/30
-                bg-white
-              "
-            />
-
-            <label className="mt-3 text-sm text-indigo-500 cursor-pointer hover:underline">
-              Change Photo
-
-              <input
-                type="file"
-                onChange={uploadPhoto}
-                className="hidden"
-              />
-            </label>
-          </div>
-
-          {/* USER INFO */}
-          <div className="text-center mb-6">
-            <p className="text-lg font-semibold">
-              {name}
-            </p>
-
-            <p className="text-sm text-gray-500 dark:text-gray-300">
-              {email}
-            </p>
-
-            <div className="mt-2 text-xs text-gray-400">
-              Role:{" "}
-              <span className="font-medium">
-                {role}
-              </span>
-            </div>
-
-            <div className="text-xs text-gray-400 mt-1">
-              Last Login: {lastLogin}
-            </div>
-          </div>
-
-          {/* EDIT PROFILE */}
-          <div className="space-y-3">
-            <input
-              className="
-                w-full p-3 rounded-lg
-                bg-gray-50 dark:bg-gray-900
-                border border-gray-300 dark:border-gray-700
-                focus:ring-2 focus:ring-indigo-500 outline-none
-              "
-              value={form.name}
-              disabled={!edit}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  name: e.target.value,
-                })
-              }
-            />
-
-            <input
-              className="
-                w-full p-3 rounded-lg
-                bg-gray-50 dark:bg-gray-900
-                border border-gray-300 dark:border-gray-700
-                focus:ring-2 focus:ring-indigo-500 outline-none
-              "
-              value={form.email}
-              disabled={!edit}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  email: e.target.value,
-                })
-              }
-            />
-
-            {!edit ? (
-              <button
-                onClick={() => setEdit(true)}
-                className="
-                  w-full p-3 rounded-lg
-                  bg-indigo-600 hover:bg-indigo-700
-                  text-white
-                  shadow-lg shadow-indigo-500/30
-                  transition
-                "
-              >
-                Edit Profile
-              </button>
-            ) : (
-              <button
-                onClick={updateProfile}
-                className="
-                  w-full p-3 rounded-lg
-                  bg-green-600 hover:bg-green-700
-                  text-white
-                  shadow-lg shadow-green-500/30
-                  transition
-                "
-              >
-                Save Changes
-              </button>
-            )}
-          </div>
-
-          {/* PASSWORD SECTION */}
-          <div className="mt-6 border-t border-gray-300 dark:border-gray-700 pt-4">
-            <h3 className="font-semibold mb-3">
-              Security
-            </h3>
-
-            
-            {!showPasswordFields ? (
-              <button
-                onClick={() =>
-                  setShowPasswordFields(true)
-                }
-                className="
-                  w-full p-3 rounded-lg
-                  bg-red-600 hover:bg-red-700
-                  text-white
-                  shadow-lg shadow-red-500/20
-                  transition
-                "
-              >
-                Change Password
-              </button>
-            ) : (
+            <div className="absolute -bottom-16 left-1/2 -translate-x-1/2">
               <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
+                whileHover={{ scale: 1.05 }}
+                className="relative"
               >
-                <input
-                  type="password"
-                  placeholder="Old Password"
+                <img
+                  src={profileImage}
+                  alt="profile"
+                  onError={(e) => {
+                    e.target.src = defaultProfile;
+                  }}
                   className="
-                    w-full mb-2 p-2 rounded-lg
-                    bg-gray-50 dark:bg-gray-900
-                    border border-gray-300 dark:border-gray-700
+                    w-32 h-32 rounded-full
+                    object-cover
+                    border-[5px] border-white dark:border-gray-800
+                    shadow-2xl
+                    bg-white
                   "
-                  value={passwords.oldPassword}
-                  onChange={(e) =>
-                    setPasswords({
-                      ...passwords,
-                      oldPassword:
-                        e.target.value,
-                    })
-                  }
                 />
 
-                <input
-                  type="password"
-                  placeholder="New Password"
+                {/* CAMERA OVERLAY */}
+                <label
                   className="
-                    w-full mb-3 p-2 rounded-lg
-                    bg-gray-50 dark:bg-gray-900
-                    border border-gray-300 dark:border-gray-700
+                    absolute bottom-1 right-1
+                    bg-indigo-600 hover:bg-indigo-700
+                    p-2 rounded-full
+                    cursor-pointer
+                    shadow-lg
+                    transition
                   "
-                  value={passwords.newPassword}
-                  onChange={(e) =>
-                    setPasswords({
-                      ...passwords,
-                      newPassword:
-                        e.target.value,
-                    })
-                  }
-                />
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    className="w-4 h-4 text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M3 7h4l2-2h6l2 2h4v12H3V7z"
+                    />
+                  </svg>
 
-                <div className="flex gap-3">
+                  <input
+                    type="file"
+                    onChange={uploadPhoto}
+                    className="hidden"
+                  />
+                </label>
+              </motion.div>
+            </div>
+          </div>
+
+          {/* CONTENT */}
+          <div className="pt-20 px-8 pb-8">
+
+            {/* USER DETAILS */}
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold">
+                {name}
+              </h2>
+
+              <p className="text-gray-500 dark:text-gray-300 mt-1">
+                {email}
+              </p>
+
+              <div className="flex justify-center gap-3 mt-4 flex-wrap">
+
+                <div className="
+                  px-4 py-1 rounded-full
+                  bg-indigo-500/10
+                  text-indigo-600 dark:text-indigo-300
+                  text-sm font-medium
+                  border border-indigo-500/20
+                ">
+                  {role}
+                </div>
+
+                <div className="
+                  px-4 py-1 rounded-full
+                  bg-green-500/10
+                  text-green-600 dark:text-green-300
+                  text-sm font-medium
+                  border border-green-500/20
+                ">
+                  Active Account
+                </div>
+              </div>
+
+              <p className="text-xs text-gray-400 mt-4">
+                Last Login: {lastLogin}
+              </p>
+            </div>
+
+            {/* PROFILE FORM */}
+            <div className="
+              bg-gray-50/80 dark:bg-gray-900/40
+              rounded-2xl
+              p-6
+              border border-gray-200 dark:border-gray-700
+              backdrop-blur-xl
+            ">
+              <div className="flex justify-between items-center mb-5">
+                <h3 className="text-lg font-semibold">
+                  Personal Information
+                </h3>
+
+                {!edit && (
                   <button
-                    onClick={changePassword}
+                    onClick={() => setEdit(true)}
                     className="
-                      flex-1 p-2 rounded-lg
+                      px-4 py-2 rounded-xl
+                      bg-indigo-600 hover:bg-indigo-700
+                      text-white text-sm
+                      shadow-lg shadow-indigo-500/30
+                      transition
+                    "
+                  >
+                    Edit
+                  </button>
+                )}
+              </div>
+
+              <div className="space-y-4">
+
+                <div>
+                  <label className="text-sm text-gray-500 dark:text-gray-400">
+                    Full Name
+                  </label>
+
+                  <input
+                    value={form.name}
+                    disabled={!edit}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        name: e.target.value,
+                      })
+                    }
+                    className="
+                      mt-1 w-full p-3 rounded-xl
+                      bg-white dark:bg-gray-800
+                      border border-gray-300 dark:border-gray-700
+                      focus:ring-2 focus:ring-indigo-500
+                      outline-none
+                      disabled:opacity-70
+                    "
+                  />
+                </div>
+
+                <div>
+                  <label className="text-sm text-gray-500 dark:text-gray-400">
+                    Email Address
+                  </label>
+
+                  <input
+                    value={form.email}
+                    disabled={!edit}
+                    onChange={(e) =>
+                      setForm({
+                        ...form,
+                        email: e.target.value,
+                      })
+                    }
+                    className="
+                      mt-1 w-full p-3 rounded-xl
+                      bg-white dark:bg-gray-800
+                      border border-gray-300 dark:border-gray-700
+                      focus:ring-2 focus:ring-indigo-500
+                      outline-none
+                      disabled:opacity-70
+                    "
+                  />
+                </div>
+
+                {edit && (
+                  <motion.button
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    onClick={updateProfile}
+                    className="
+                      w-full mt-2 p-3 rounded-xl
                       bg-green-600 hover:bg-green-700
-                      text-white
+                      text-white font-medium
                       shadow-lg shadow-green-500/20
                       transition
                     "
                   >
-                    Update Password
-                  </button>
+                    Save Changes
+                  </motion.button>
+                )}
+              </div>
+            </div>
 
-                  <button
-                    onClick={() => {
-                      setShowPasswordFields(false);
+            {/* SECURITY SECTION */}
+            <div className="
+              mt-6
+              bg-gray-50/80 dark:bg-gray-900/40
+              rounded-2xl
+              p-6
+              border border-gray-200 dark:border-gray-700
+            ">
+              <h3 className="text-lg font-semibold mb-4">
+                Security Settings
+              </h3>
 
+              {!showPasswordFields ? (
+                <button
+                  onClick={() =>
+                    setShowPasswordFields(true)
+                  }
+                  className="
+                    w-full p-3 rounded-xl
+                    bg-red-600 hover:bg-red-700
+                    text-white font-medium
+                    shadow-lg shadow-red-500/20
+                    transition
+                  "
+                >
+                  Change Password
+                </button>
+              ) : (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="space-y-3"
+                >
+                  <input
+                    type="password"
+                    placeholder="Current Password"
+                    value={passwords.oldPassword}
+                    onChange={(e) =>
                       setPasswords({
-                        oldPassword: "",
-                        newPassword: "",
-                      });
-                    }}
+                        ...passwords,
+                        oldPassword:
+                          e.target.value,
+                      })
+                    }
                     className="
-                      flex-1 p-2 rounded-lg
-                      bg-gray-500 hover:bg-gray-600
-                      text-white
-                      transition
+                      w-full p-3 rounded-xl
+                      bg-white dark:bg-gray-800
+                      border border-gray-300 dark:border-gray-700
+                      focus:ring-2 focus:ring-red-500
+                      outline-none
                     "
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </motion.div>
-            )}
+                  />
+
+                  <input
+                    type="password"
+                    placeholder="New Password"
+                    value={passwords.newPassword}
+                    onChange={(e) =>
+                      setPasswords({
+                        ...passwords,
+                        newPassword:
+                          e.target.value,
+                      })
+                    }
+                    className="
+                      w-full p-3 rounded-xl
+                      bg-white dark:bg-gray-800
+                      border border-gray-300 dark:border-gray-700
+                      focus:ring-2 focus:ring-red-500
+                      outline-none
+                    "
+                  />
+
+                  <div className="flex gap-3 pt-2">
+                    <button
+                      onClick={changePassword}
+                      className="
+                        flex-1 p-3 rounded-xl
+                        bg-green-600 hover:bg-green-700
+                        text-white font-medium
+                        shadow-lg shadow-green-500/20
+                        transition
+                      "
+                    >
+                      Update Password
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setShowPasswordFields(false);
+
+                        setPasswords({
+                          oldPassword: "",
+                          newPassword: "",
+                        });
+                      }}
+                      className="
+                        flex-1 p-3 rounded-xl
+                        bg-gray-500 hover:bg-gray-600
+                        text-white font-medium
+                        transition
+                      "
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </motion.div>
+              )}
+            </div>
+
           </div>
         </motion.div>
       </div>
