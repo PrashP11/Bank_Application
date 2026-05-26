@@ -83,6 +83,41 @@ Protected Routes	User Profile Management	Toast Notifications
 
 ⸻
 
+📸 Application Preview
+<div align="center">
+
+Register Page
+<img width="1440" height="847" alt="image" src="https://github.com/user-attachments/assets/e690c57a-cd5c-46e6-82d2-0f5470482383" />
+
+
+Login Page
+<img width="1440" height="847" alt="image" src="https://github.com/user-attachments/assets/d7850c61-9021-4984-a721-6f30d0867ad8" />
+
+
+Home Page
+<img width="1440" height="847" alt="image" src="https://github.com/user-attachments/assets/2d3c5b78-9e57-4a2e-80e5-8445fffb1094" />
+
+
+Profile Page
+<img width="1432" height="819" alt="image" src="https://github.com/user-attachments/assets/35afbe88-f555-401e-8d45-6abe8ecb1cad" />
+
+
+Settings Page
+<img width="1440" height="846" alt="image" src="https://github.com/user-attachments/assets/7ed54d8a-0fc3-4034-8169-0e66f303c968" />
+
+
+Transactions Page
+<img width="1436" height="839" alt="image" src="https://github.com/user-attachments/assets/fe7304aa-7907-44c8-90d6-13634cc03441" />
+
+
+Dark Mode
+<img width="1440" height="848" alt="image" src="https://github.com/user-attachments/assets/e5209abc-faf6-4972-812a-448aaef7dc93" />
+
+
+</div>
+
+⸻
+
 📚 Concepts Implemented
 
 <div align="center">
