@@ -19,7 +19,7 @@ API.interceptors.response.use(
   (err) => {
     console.error("API Error:", err);
 
-    if (err.response && (err.response.status === 401 || err.response.status === 403)) {
+    if (err.response && err.response.status === 401) {
       localStorage.clear();
 
       if (window.location.pathname !== "/") {
